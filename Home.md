@@ -20,9 +20,11 @@
 * 4.主从同步检查
 > 执行mysql命令`show slave status`查看Slave_IO_Running: YES Slave_SQL_Running: YES 必须两个都为YES主从才搭建成功
 
-# 动态数据源
+# 2动态数据源
 
 * 程序通过使用spring aop在执行数据库操作的方法作为joinPoint,在执行具体数据库操作时通过注解动态获取数据源，这样实现逻辑读写分离
+> DatasourceAop切面类， DynamicDataSource动态数据源根据DynamicDataSourceHolder.getDataSouce()方法来决定使用什么数据源。
+
                                                                                                                                                                                                    
   
 
