@@ -17,8 +17,12 @@
 执行mysql命令<br>
 `change master to master-host='192.168.1.1',master_port=3306,master_user='mysql_2', master_password='your password',master_log_file='master-bin.000002',master_log_pos=4673`<br>
 执行mysql命令`start slave`
-* 4.主从同步检查执行mysql命令`show slave status`查看Slave_IO_Running: YES Slave_SQL_Running: YES 必须两个都为YES主从才搭建成功
+* 4.主从同步检查
+> 执行mysql命令`show slave status`查看Slave_IO_Running: YES Slave_SQL_Running: YES 必须两个都为YES主从才搭建成功
 
+# 动态数据源
+
+* 程序通过使用spring aop在执行数据库操作的方法作为joinPoint,在执行具体数据库操作时通过注解动态获取数据源，这样实现逻辑读写分离
                                                                                                                                                                                                    
   
 
